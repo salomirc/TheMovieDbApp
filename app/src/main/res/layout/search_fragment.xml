@@ -85,15 +85,27 @@
         <com.belsoft.themoviedbapp.components.view.UspCustomView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@android:color/holo_orange_dark"
+            android:padding="32dp"
             app:caption_text="@string/image_caption_txt_from_xml"
+            app:contentResId="@id/connectionDialog"
             app:icon="@drawable/the_movie_db_icon"
             app:icon_height="128dp"
             app:icon_width="128dp"
             app:layout_constraintBottom_toBottomOf="@id/recyclerView"
             app:layout_constraintEnd_toEndOf="@id/recyclerView"
             app:layout_constraintStart_toStartOf="@id/recyclerView"
-            app:layout_constraintTop_toTopOf="@+id/recyclerView"
-            app:layout_constraintVertical_bias="0.7" />
+            app:layout_constraintTop_toTopOf="@+id/recyclerView">
+
+            <include
+                android:id="@+id/connectionDialog"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_gravity="center_horizontal"
+                layout="@layout/connection_dialog_view" />
+        </com.belsoft.themoviedbapp.components.view.UspCustomView>
 
         <ProgressBar
             android:id="@+id/progressBar"

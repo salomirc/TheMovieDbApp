@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.Drawable
 import android.util.AttributeSet
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.FrameLayout
@@ -21,13 +22,16 @@ class UspCustomView @JvmOverloads constructor(
     attrs: AttributeSet? = null,
     defStyleAttr: Int = R.attr.uspCustomViewStyle,
     defStyleRes: Int = R.style.UspCustomViewDefaultStyle
-) : FrameLayout(context, attrs, defStyleAttr, defStyleRes) {
+) : LinearLayout(context, attrs, defStyleAttr, defStyleRes) {
 
     private val binding = UspCustomViewBinding.inflate(
         LayoutInflater.from(context),
         this,
         true
     )
+
+    var contentResId: Int? = null
+    var contentView: View? = null
 
 //    private val imageView: ImageView
 //    private val textView: TextView
@@ -55,6 +59,7 @@ class UspCustomView @JvmOverloads constructor(
                     getDimensionPixelSize(R.styleable.UspCustomView_icon_height, NOT_SET_BY_ATTR)
                 iconDrawable = getDrawable(R.styleable.UspCustomView_icon)
                 captionText = getString(R.styleable.UspCustomView_caption_text)
+                contentResId = getResourceId(R.styleable.UspCustomView_contentResId, NOT_SET_BY_ATTR)
             } finally {
                 recycle()
             }
@@ -63,7 +68,17 @@ class UspCustomView @JvmOverloads constructor(
         setViewDimensionsPx(binding.imageView, imageViewWidth, imageViewHeight)
         iconDrawable?.let { binding.imageView.setImageDrawable(it) }
         captionText?.let { binding.textView.text = it }
+    }
 
+    override fun onFinishInflate() {
+        super.onFinishInflate()
+
+        contentView = contentResId?.let { findViewById<View>(it) }.also { view ->
+            Log.d("CustomView", "contentResId = $contentResId")
+            Log.d("CustomView", "contentView instance = $view")
+        }
+
+        contentView?.visibility = GONE
     }
 
     fun setText(message: String) {
